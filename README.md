@@ -439,6 +439,323 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 | CONST-4 |        |        | X      |        |
 
 Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
+
+### 9. Scripts:
+-Creación de tablas y restricciones:
+
+DROP TABLE IF EXISTS entradas; 
+
+DROP TABLE IF EXISTS Localidades; 
+
+DROP TABLE IF EXISTS Clientes; 
+
+DROP TABLE IF EXISTS Proveedores; 
+
+DROP TABLE IF EXISTS usuarios; 
+
+DROP TABLE IF EXISTS Eventos; 
+
+DROP TABLE IF EXISTS tiposevento; 
+
+DROP TABLE IF EXISTS zonas; 
+
+DROP TABLE IF EXISTS Recintos; 
+
+  
+
+  
+
+  
+
+  
+
+  
+
+CREATE TABLE Usuarios( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+email VARCHAR(255) UNIQUE NOT NULL, 
+
+contraseña VARCHAR(255) NOT NULL, 
+
+nombre VARCHAR(255) NOT NULL, 
+
+telefono VARCHAR(9) NOT NULL 
+
+); 
+
+  
+
+CREATE TABLE Clientes( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+usuarioId INT NOT NULL, 
+
+dni VARCHAR(255) UNIQUE NOT NULL, 
+
+fechaNacimiento DATE NOT NULL, 
+
+FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+  
+
+CREATE TABLE Proveedores( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+nif VARCHAR(255) UNIQUE NOT NULL, 
+
+usuarioId INT NOT NULL, 
+
+FOREIGN KEY (usuarioId) REFERENCES Usuarios(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+  
+
+CREATE TABLE TiposEvento( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+nombre VARCHAR(255) NOT NULL 
+
+); 
+
+  
+
+  
+
+CREATE TABLE Recintos( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+nombre VARCHAR(255) NOT NULL, 
+
+ubicacion VARCHAR(255) NOT NULL 
+
+); 
+
+  
+
+CREATE TABLE Zonas( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+nombre VARCHAR(255) NOT NULL, 
+
+aforo INT NOT NULL, 
+
+recintoId INT NOT NULL, 
+
+FOREIGN KEY (recintoId) REFERENCES Recintos(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+  
+
+CREATE TABLE Eventos( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+nombre VARCHAR(255) NOT NULL, 
+
+fecha DATE NOT NULL, 
+
+zonaId INT NOT NULL, 
+
+CONSTRAINT uk_nombre_fecha UNIQUE(nombre, fecha), 
+
+tipoEventoId INT NOT NULL, 
+
+FOREIGN KEY (tipoEventoId) REFERENCES TiposEvento(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+  
+
+  
+
+CREATE TABLE Localidades( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+precio DECIMAL(5, 2) NOT NULL, 
+
+eventoId INT NOT NULL, 
+
+zonaId INT NOT NULL, 
+
+FOREIGN KEY (eventoId) REFERENCES Eventos(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE, 
+
+FOREIGN KEY (zonaId) REFERENCES Zonas(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+  
+
+CREATE TABLE Entradas( 
+
+id INT PRIMARY KEY AUTO_INCREMENT, 
+
+precio DECIMAL(5, 2) NOT NULL, 
+
+fechaCompra DATE NOT NULL, 
+
+localidadId INT NOT NULL, 
+
+clienteId INT NOT NULL, 
+
+FOREIGN KEY (localidadId) REFERENCES Localidades(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE, 
+
+FOREIGN KEY (clienteId) REFERENCES Clientes(id) 
+
+ON DELETE CASCADE 
+
+ON UPDATE CASCADE 
+
+); 
+
+ 
+
+ 
+
+ 
+
+DROP TRIGGER IF EXISTS aforoMaximo; 
+
+  
+
+DELIMITER // 
+
+CREATE TRIGGER aforoMaximo BEFORE INSERT ON Entradas 
+
+FOR EACH ROW 
+
+BEGIN 
+
+DECLARE total_entradas INT; 
+
+DECLARE aforo_maximo INT; 
+
+DECLARE zona_id INT; 
+
+  
+
+SELECT localidades.zonaId INTO zona_id 
+
+FROM localidades 
+
+WHERE localidades.id = NEW.localidadId; 
+
+  
+
+SELECT zonas.aforo INTO aforo_maximo 
+
+FROM Zonas 
+
+WHERE zonas.id=zona_id; 
+
+  
+
+SELECT COUNT(entradas.id) INTO total_entradas 
+
+FROM entradas 
+
+JOIN localidades ON entradas.localidadId = localidades.id 
+
+WHERE localidades.zonaId = zona_id; 
+
+  
+
+IF total_entradas >=  aforo_maximo THEN 
+
+SIGNAL SQLSTATE '45000' 
+
+SET MESSAGE_TEXT='Error: No pueden venderse más entradas que aforo haya en una zona'; 
+
+END IF; 
+
+END// 
+
+  
+
+  
+
+CREATE TRIGGER mismoRecinto BEFORE INSERT ON localidades 
+
+FOR EACH ROW 
+
+BEGIN 
+
+DECLARE recinto_id INT; 
+
+DECLARE total_conflictos INT; 
+
+  
+
+SELECT zonas.recintoId INTO recinto_id 
+
+FROM zonas 
+
+WHERE zonas.id=NEW.zonaId; 
+
+  
+
+SELECT COUNT(*) INTO total_conflictos 
+
+FROM localidades 
+
+JOIN zonas ON localidades.zonaId=zonas.id 
+
+WHERE localidades.eventoId=NEW.eventoId 
+
+AND zonas.recintoId!=recinto_id; 
+
+  
+
+IF total_conflictos >0 THEN 
+
+SIGNAL SQLSTATE '45001' 
+
+SET MESSAGE_TEXT='Error: Un evento no puede tener asignado zonas de distintos recintos'; 
+
+END IF; 
+
+END// 
+
+DELIMITER ; 
 -- fin entregable 3 --
 
 ## Referencias
