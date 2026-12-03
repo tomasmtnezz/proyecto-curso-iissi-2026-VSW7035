@@ -86,13 +86,6 @@ Quiero poder eliminar usuarios del sistema.
 - Si se elimina a un usuario del sistema, la base de datos dejará de almacenar sus datos.
 - Si no se elimina un usuario, la base de datos seguirá almacenando sus datos.
 
-#### R.F.01.05 Comprobación de edad
-Como responsable de temas legales, quiero que no se pueda crear un usuario si el cliente no es mayor de 16 años.
-
-**Pruebas de aceptación**
-- Si el usuario introduce una fecha de nacimiento que indique que es menor de 16 años, el sistema dara error y creará el usuario.
-- Si el usuario introduce una fecha de nacimiento que indique que es mayor de 16 años, el sistema creará el usuario.
-
 #### R.F.02.01 Creación de eventos
 Quiero que se puedan crear eventos en el sistema asignándoles un id, un nombre, una descripción y una fecha, además de asociarle unas zonas y un tipoEvento.
 
@@ -313,6 +306,13 @@ El precio de una entrada no puede ser mayor al triple del precio de su localidad
 **Pruebas de aceptación**
 - Si se establece un precio a una entrada mayor al triple del precio de su localidad asociada, el sistema no permitirá establecer el precio, mostrando el mensaje: "El precio de una entrada no puede superar al triple del precio de la localidad asociada a esta."
 - Si el precio establecido no supera al triple de la localidad asociada, el sistema permitirá establecer ese precio.
+
+#### R.N.05. Límite de edad de creación de usuario
+Como responsable de temas legales, no se puede crear un usuario si el cliente no es mayor de 16 años.
+
+**Pruebas de aceptación**
+- Si el usuario introduce una fecha de nacimiento que indique que es menor de 16 años, el sistema dará error y no creará el usuario.
+- Si el usuario introduce una fecha de nacimiento que indique que es mayor de 16 años, el sistema creará el usuario.
 
 ### 4.2. Mapa de historias de usuario 
 
