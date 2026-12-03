@@ -350,7 +350,8 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 
 ### 5.1. Diagramas de clases UML
 
-<img width="991" height="1240" alt="ISSIS drawio" src="https://github.com/user-attachments/assets/a91450e3-9932-479f-b0fa-561088e3ed1d" />
+<img width="990" height="1220" alt="ISSIS drawio (1)" src="https://github.com/user-attachments/assets/33eb148f-6d66-4732-97bc-281d48c87ec9" />
+
 
 ### 5.2. Escenarios de prueba
 
