@@ -57,8 +57,7 @@ Quiero que se puedan crear usuarios en el sistema asignándoles un id, un correo
 **Pruebas de aceptación**
 - Al crear un nuevo usuario, este se almacena en la base de datos con todos sus datos correspondientes.
 - Si se intenta crear un usuario pero falta alguno de los campos requeridos, el sistema da error y este no se almacena en la base de datos.
-- Si el correo electrónico no es de la forma X...X@X...X.X...X (siendo X cualquier caracter y "..." una cantidad variable de caracteres) el sistema da error y no crea el usuario.
-- Si el número de teléfono no es de la forma +XX XXXXXXXXX (siendo X un número del 0 al 9) el sistema da error y no crea el usuario.
+- Si el número de teléfono no es de la forma XXXXXXXXX (siendo X un número del 0 al 9) el sistema da error y no crea el usuario.
 - En caso de ser un usuario Cliente, si el DNI no es de la forma NNNNNNNNX (siendo N un número del 0 al 9 y X una letra) el sistema da error y no crea el usuario.
 - En caso de ser un usuario Proovedor, si el NIF no es de la forma XNNNNNNNNN (siendo N un número del 0 al 9 y X una letra) el sistema da error y no crea el usuario.
 - Si se intenta crear un usuario e introduce una contraseña con menos de 8 caractéres, el sistema da error y no se crea el usuario
