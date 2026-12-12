@@ -65,7 +65,6 @@ CREATE TABLE Eventos(
 id INT PRIMARY KEY AUTO_INCREMENT,
 nombre VARCHAR(255) NOT NULL,
 fecha DATE NOT NULL,
-zonaId INT NOT NULL,
 CONSTRAINT uk_nombre_fecha UNIQUE(nombre, fecha),
 tipoEventoId INT NOT NULL,
 FOREIGN KEY (tipoEventoId) REFERENCES TiposEvento(id)
