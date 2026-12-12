@@ -88,14 +88,14 @@ BEGIN
 	DECLARE ocupadas INT;
 	DECLARE aforoZona INT;
 	SELECT COUNT(entradas.id) INTO ocupadas
-	FROM entradas
-	JOIN localidades ON entradas.localidadId = localidades.id
-	WHERE localidades.zonaId = zona
-	AND localidades.eventoId = evento;
+		FROM entradas
+		JOIN localidades ON entradas.localidadId = localidades.id
+		WHERE localidades.zonaId = zona
+			AND localidades.eventoId = evento;
 	
 	SELECT aforo INTO aforoZona
-	FROM zonas
-	WHERE zonas.id = zona;
+		FROM zonas
+		WHERE zonas.id = zona;
 	
 	RETURN aforoZona - ocupadas;
 END//
@@ -106,9 +106,9 @@ CREATE OR REPLACE FUNCTION
 BEGIN
 	DECLARE total DECIMAL(10,2);
 	SELECT SUM(entradas.precio) INTO total
-	FROM entradas
-	JOIN localidades ON entradas.localidadId = localidades.id
-	WHERE localidades.eventoId = evento;
+		FROM entradas
+		JOIN localidades ON entradas.localidadId = localidades.id
+		WHERE localidades.eventoId = evento;
 	IF (total IS NULL) THEN
 		RETURN 0.00;
 	END IF;
@@ -121,10 +121,10 @@ CREATE OR REPLACE FUNCTION
 BEGIN
 	DECLARE total INT;
 	SELECT COUNT(entradas.id) INTO total
-	FROM entradas
-	JOIN localidades ON entradas.localidadId = localidades.id
-	WHERE localidades.eventoId = evento
-	AND entradas.clienteId = cliente;
+		FROM entradas
+		JOIN localidades ON entradas.localidadId = localidades.id
+		WHERE localidades.eventoId = evento
+			AND entradas.clienteId = cliente;
 	RETURN total;
 END//
 
@@ -134,8 +134,8 @@ CREATE OR REPLACE FUNCTION
 BEGIN
 	DECLARE maximo DECIMAL(6,2);
 	SELECT localidades.precio INTO maximo
-	FROM localidades
-	WHERE localidades.id = localidad;
+		FROM localidades
+		WHERE localidades.id = localidad;
 	RETURN maximo * 3;
 END//
 
@@ -146,19 +146,18 @@ BEGIN
 	DECLARE aforoMaximo INT;
 	DECLARE ocupadas INT;
 	SELECT SUM(aforo) INTO aforoMaximo 
-	FROM zonas
-	JOIN localidades ON zonas.id = localidades.zonaId
-	WHERE localidades.eventoId = evento;
+		FROM zonas
+		JOIN localidades ON zonas.id = localidades.zonaId
+		WHERE localidades.eventoId = evento;
 	
 	SELECT COUNT(entradas.id) INTO ocupadas
-	FROM entradas
-	JOIN localidades ON entradas.localidadId = localidades.id
-	WHERE localidades.eventoId = evento;
+		FROM entradas
+		JOIN localidades ON entradas.localidadId = localidades.id
+		WHERE localidades.eventoId = evento;
 	
 	IF (aforoMaximo IS NULL OR aforoMaximo = 0) THEN
 		RETURN 0.00;
 	END IF;
-	
 	RETURN (ocupadas / aforoMaximo) * 100;
 END//
 DELIMITER ;
