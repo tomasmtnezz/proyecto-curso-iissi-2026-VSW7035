@@ -280,6 +280,14 @@ Quiero poder consultar los proveedores que hayan organizado eventos durante el �
 - El sistema muestra cada proveedor junto con el número de eventos que hayan organizado el último año, ordenados de mayor número de eventos a menor.
 - Los proveedores que no hayan organizado ningún evento el último año no aparecerán en el listado.
 
+#### R.F.06.05. Consulta de porcentaje de ocupación por evento
+
+Quiero poder consultar todos los eventos registrados junto con su porcentaje de ocupación calculado a partir de la relación entre el total de entradas vendidas y la suma del aforo de las zonas asociadas a sus localidades.
+
+**Pruebas de aceptación**
+- El sistema muestra cada evento junto con su porcentaje de ocupación.
+- Si un evento no tiene localidades asignadas o aún no tiene entradas vendidas en el registro, aparece en el listado mostrando un porcentaje de ocupación de 0.
+
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
