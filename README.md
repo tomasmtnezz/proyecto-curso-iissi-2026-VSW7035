@@ -411,11 +411,62 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 
 ## 7. Modelo relacional en 3FN
 
-- Relaciones obtenidas al aplicar la transformación del modelo conceptual.
+● Usuarios
+○ id (PK)
+○ email (AK1)
+○ contraseña
+○ nombre
+○ telefono
+
+● Proveedores
+○ id (PK)
+○ usuarioId (AK1, FK/Usuarios)
+○ nifEmpresa (AK2)
+
+● Clientes
+○ id (PK)
+○ usuarioId (AK1, FK/Usuarios)
+○ dni (AK2)
+○ fechaNacimiento
+
+● TipoEvento
+○ id (PK)
+○ nombre (AK1)
+
+● Eventos
+○ id (PK)
+○ proveedorId (FK/Proveedores)
+○ tipoEventoId (FK/TipoEvento)
+○ nombre (AK1)
+○ fecha (AK1)
+
+● Recintos
+○ id (PK)
+○ ubicacion (AK1)
+○ nombre (AK1)
+
+● Zonas
+○ id (PK)
+○ recintoId (AK1, FK/Recintos)
+○ nombre (AK1)
+○ aforo
+
+● Localidades
+○ id (PK)
+○ eventoId (AK1, FK/Eventos)
+○ zonaId (AK1, FK/Zonas)
+○ precio
+
+● Entradas
+○ entradaId (PK)
+○ localidadId (FK/Localidades)
+○ clienteId (FK/Clientes)
+○ precio
+○ fechaCompra
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
-- si se identificaron jerarquías en el MC.
+En el modelo conceptual se identifica una jerarquía {completa y disjunta} formada por la superclase Usuario y las subclases Proveedor y Cliente. Para su transformación al modelo relacional, se ha optado por la creación de una relación para cada un de las tres clases de la jerarquía, evitando valores nulos innecesarios (que ocurrirían al utilizar una única relación para toda la jerarquía) y duplicados en los atributos comunes de las relaciones hijas. Además, hemos decidido mantener claves primarias propias id para Clientes y Proveedores, garantizando la correspondencia 1:1 de la herencia mediante la inclusión de usuarioId como clave ajena y clave alternativa en ambas relaciones. 
 
 
 ### 8. Matriz de trazabilidad MC/SQL (opcional):
