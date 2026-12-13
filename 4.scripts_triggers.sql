@@ -95,7 +95,7 @@ FOR EACH ROW
 BEGIN
 DECLARE edadCliente INT;
 SELECT (TIMESTAMPDIFF(YEAR, NEW.fechaNacimiento, CURDATE())) INTO edadCliente
-FROM cllientes;
+FROM clientes;
 
 IF edadCliente < 16 THEN
 SIGNAL SQLSTATE '45000'
