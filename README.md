@@ -268,7 +268,7 @@ Quiero poder consultar todos los recintos registrados junto con su aforo total, 
 Quiero poder consultar el tipo de evento correspondiente al evento con mayor número de entradas vendidas.  
 
 **Pruebas de aceptación**
-- El sistema devuelve el tipo de evento (y el evento) con mayor número de entradas vendidas.
+- El sistema devuelve el evento con mayor número de entradas vendidas y de que tipo es.
 - En caso de empate entre dos o más eventos, el sistema muestra todos los eventos empatados con sus respectivos tipos.
 
 
