@@ -48,8 +48,8 @@ nombre VARCHAR(255) NOT NULL
 CREATE TABLE Recintos(
 id INT PRIMARY KEY AUTO_INCREMENT,
 nombre VARCHAR(255) NOT NULL,
-ubicacion VARCHAR(255) NOT NULL
-CONSTRAINT uk_nombre_ubicacion UNIQUE(nombre, ubicacion),
+ubicacion VARCHAR(255) NOT NULL,
+CONSTRAINT uk_nombre_ubicacion UNIQUE(nombre, ubicacion)
 );
 
 CREATE TABLE Zonas(
@@ -59,8 +59,8 @@ aforo INT NOT NULL,
 recintoId INT NOT NULL,
 FOREIGN KEY (recintoId) REFERENCES Recintos(id)
 ON DELETE CASCADE
-ON UPDATE CASCADE
-CONSTRAINT uk_nombre_recinto UNIQUE(nombre, recintoId),
+ON UPDATE CASCADE,
+CONSTRAINT uk_nombre_recinto UNIQUE(nombre, recintoId)
 );
 
 CREATE TABLE Eventos(
