@@ -62,11 +62,13 @@ Quiero que se puedan crear usuarios en el sistema asignándoles un id, un correo
 - En caso de ser un usuario Proovedor, si el NIF no es de la forma XNNNNNNNNN (siendo N un número del 0 al 9 y X una letra) el sistema da error y no crea el usuario.
 - Si se intenta crear un usuario e introduce una contraseña con menos de 8 caractéres, el sistema da error y no se crea el usuario
 
+
 #### R.F.01.02 Consulta de usuarios
 Quiero poder consultar los datos de los usuarios con su correo electrónico, su número de telefono o su id.
 
 **Pruebas de aceptación**
 - Si busco un correo electrónico, un número de teléfono o un id en la base de datos, puedo consultar a qué usuario pertenece y ver el resto de sus datos.
+
 
 #### R.F.01.03 Edición de usuarios
 Quiero que se puedan modificar los datos de los usuarios, siempre que los nuevos datos no estén asociados a otro usuario del sistema, exceptuando la contraseña, que varios usuarios pueden compartir la misma.
@@ -77,6 +79,7 @@ Quiero que se puedan modificar los datos de los usuarios, siempre que los nuevos
 - Si se intenta editar el número de teléfono de un usuario y el número al que se quiere cambiar ya se encuentra en la base de datos, el sistema da error y pide que se introduzca un número de teléfono distinto.
 - Si se intenta modificar un usuario y alguno de los campos obligatorios queda vacío, el sistema da error y no guarda los cambios.
 - Si se intenta modificar el id, el sistema da error y no lo permite.
+
   
 #### R.F.01.04 Eliminación de usuarios
 Quiero poder eliminar usuarios del sistema.
@@ -84,6 +87,9 @@ Quiero poder eliminar usuarios del sistema.
 **Pruebas de aceptación**
 - Si se elimina a un usuario del sistema, la base de datos dejará de almacenar sus datos.
 - Si no se elimina un usuario, la base de datos seguirá almacenando sus datos.
+
+
+
 
 #### R.F.02.01 Creación de eventos
 Quiero que se puedan crear eventos en el sistema asignándoles un id, un nombre, una descripción y una fecha, además de asociarle unas zonas y un tipoEvento.
@@ -94,12 +100,14 @@ Quiero que se puedan crear eventos en el sistema asignándoles un id, un nombre,
 - Si se intenta crear un evento con una fecha anterior a la actual, el sistema da error y no se almacena el evento en la base de datos.
 - Si se intenta crear un evento cuyo nombre y fecha coincida con el nombre y fecha de un evento almacenado en la base de datos, el sistema da error y no se almacena el evento en la base de datos.
 
+
 #### R.F.02.02 Consulta de eventos
 Quiero poder consultar los datos de los eventos registrados en el sistema con su nombre, fecha o id.
 
 **Pruebas de aceptación**
 - Si busco un evento por su nombre o fecha, el sistema muestra los eventos con dicho nombre o fecha y el resto de sus datos.
 - Si busco un evento por su id, el sistema muestra el evento con sus datos.
+
 
 #### R.F.02.03 Edición de eventos
 Quiero que se puedan modificar los datos de los eventos registrados en el sistema, siempre que los nuevos datos sean válidos.
@@ -110,12 +118,15 @@ Quiero que se puedan modificar los datos de los eventos registrados en el sistem
 - Si se intenta modificar la fecha de un evento por una fecha anterior a la actual, el sistema da error y no guarda los cambios.
 - Si se intenta modificar el id, el sistema da error y no lo permite.
 
+
 #### R.F.02.04 Eliminación de eventos
 Quiero poder eliminar eventos registrados en el sistema.
 
 **Pruebas de aceptación**
 - Si se elimina un evento del sistema, la base de datos deja de almacenar sus datos.
 - Si no se elimina un evento, este permanece registrado en la base de datos.
+
+
 
 #### R.F.03.01 Creación de recintos
 Quiero que se puedan crear recintos en el sistema asignándoles un id, un nombre y una ubicación.
@@ -125,6 +136,7 @@ Quiero que se puedan crear recintos en el sistema asignándoles un id, un nombre
 - Si se intenta crear un recinto y falta alguno de los campos obligatorios, el sistema da error y no almacena el recinto en la base de datos.
 - Si se intenta crear un recinto y la ubicación ya se encuentra en la base de datos, el sistema da error y no almacena el recinto en la base de datos.
 
+
 #### R.F.03.02 Consulta de recintos
 Quiero poder consultar los datos de los recintos registrados en el sistema mediante su nombre, su ubicación o id.
 
@@ -132,6 +144,7 @@ Quiero poder consultar los datos de los recintos registrados en el sistema media
 - Si se busca un recinto por su ubicación o id, el sistema muestra el recinto con sus datos correspondientes
 - Si se busca un recinto por su nombre, el sistema muestra los recintos que coinciden con el nombre introducido, cada uno con su respectiva ubicación.
 - Si se intenta consultar un recinto que no existe en la base de datos, el sistema informa de que no se ha encontrado ningún recinto que coincida con los criterios de búsqueda.
+
 
 #### R.F.03.03 Edición de recintos
 Quiero que se puedan modificar los datos de los recintos registrados en el sistema.
@@ -142,12 +155,15 @@ Quiero que se puedan modificar los datos de los recintos registrados en el siste
 - Si se intenta modificar un recinto y la nueva ubicación ya se encuentra en la base de datos, el sistema da error y no guarda el cambio.
 - Si se intenta modificar el id, el sistema da error y no lo permite.
 
+
 #### R.F.03.04 Eliminación de recintos
 Quiero poder eliminar recintos del sistema.
 
 **Pruebas de aceptación**
 - Si se elimina un recinto del sistema, la base de datos deja de almacenar sus datos.
 - Si no se elimina un recinto, este permanece registrado en la base de datos.
+
+
 
 #### R.F.04.01 Creación de localidades
 Quiero poder crear una localidad asociada a una zona y un evento, asignándole un id y un precio.
@@ -159,6 +175,7 @@ Quiero poder crear una localidad asociada a una zona y un evento, asignándole u
 - Si se intenta asociar una localidad a una zona que no pertenece al recinto asociado evento seleccionado, el sistema da error y no permite su creación.
 - Deberá aplicarse la regla de negocio R.N.02.
 
+
 #### R.F.04.02 Consulta de localidades
 Quiero poder consultar los datos de las localidades registradas en el sistema mediante su id o los ids del evento y la zona al que pertenecen.
 
@@ -166,6 +183,7 @@ Quiero poder consultar los datos de las localidades registradas en el sistema me
 - Si busco una localidad mediante los ids del evento y la zona al que pertenecen, el sistema muestra el precio y el id correspondiente de dicha localidad.
 - Si se intenta consultar una localidad que no existe en la base de datos, el sistema informa de que no se ha encontrado ninguna localidad que coincida con los criterios de búsqueda.
 - Si busco una localidad por su id, el sistema muestra la localidad con sus datos correspondientes.
+
 
 #### R.F.04.03 Edición de localidades
 Quiero que se pueda modificar el precio de las localidades registradas en el sistema, siempre que los nuevos datos sean válidos.
@@ -184,6 +202,8 @@ Quiero poder eliminar localidades registradas en el sistema.
 - Si se elimina una localidad, la base de datos deja de almacenar sus datos.
 - Si no se elimina una localidad, esta permanece registrada en la base de datos.
 
+
+
 #### R.F.05.01 Creación de zonas
 Quiero que se puedan crear zonas en el sistema asignándoles un id, un nombre y aforo e id del recinto al que pertenece.
 
@@ -193,6 +213,7 @@ Quiero que se puedan crear zonas en el sistema asignándoles un id, un nombre y 
 - Si se intenta crear una zona sin asignarle el id de un recinto existente, el sistema da error y esta no se almacena en la base de datos.
 - Si se intenta crear una zona con un aforo menor o igual que cero, el sistema da un error y esta no se almacena en la base de datos.
 
+
 #### R.F.05.02. Consulta de zonas
 
 Quiero poder consultar los datos de las zonas registradas en el sistema mediante su id o el nombre y el id del recinto al que pertenece.
@@ -201,6 +222,7 @@ Quiero poder consultar los datos de las zonas registradas en el sistema mediante
 - Si busco una zona mediante su nombre y el id del recinto al que pertenecen, el sistema muestra el aforo correspondiente de dicha zona.
 - Si se intenta consultar una zona que no existe en la base de datos, el sistema informa de que no se ha encontrado ninguna zona que coincida con los criterios de búsqueda.
 - Si busco una zona mediante su id, el sistema muestra la zona con sus datos.
+
 
 #### R.F.05.03. Edición de zonas
 
@@ -221,6 +243,42 @@ Quiero poder eliminar zonas registradas en el sistema.
 - Si se elimina una zona, la base de datos deja de almacenar sus datos.
 - Si se cancela la eliminación de una zona, esta permanece registrada en la base de datos.
 
+
+
+#### R.F.06.01. Consulta de edad media de compra por tipo de evento
+
+Quiero poder consultar los tipos de eventos registrados junto con la edad media de los clientes en la fecha de compra, ordenados de menor a mayor respecto a ese último campo. 
+
+**Pruebas de aceptación**
+- El sistema muestra cada tipo de evento junto con la edad media de compra calculada a partir de la fecha de compra y la fecha de nacimiento del cliente, ordenados de menor a mayor edad.
+- Si un tipo de evento no tiene entradas vendidas en el registro, el sistema lo muestra indicando que la media es 0.
+
+
+#### R.F.06.02. Listado de recintos por aforo total
+
+Quiero poder consultar todos los recintos registrados junto con su aforo total, ordenados de mayor a menor aforo. 
+
+**Pruebas de aceptación**
+- El sistema muestra los recintos existentes junto con la suma del aforo de todas las zonas de las que dispone, ordenados de mayor a menor aforo.
+-  Si un recinto aún no tiene zonas asociadas aparece en el listado con un aforo total de 0.
+
+
+#### R.F.06.03. Consulta del tipo del evento con más entradas vendidas
+
+Quiero poder consultar el tipo de evento correspondiente al evento con mayor número de entradas vendidas.  
+
+**Pruebas de aceptación**
+- El sistema devuelve el tipo de evento (y el evento) con mayor número de entradas vendidas.
+- En caso de empate entre dos o más eventos, el sistema muestra todos los eventos empatados con sus respectivos tipos.
+
+
+#### R.F.06.04. Consulta de proveedores que más eventos han organizado el último año
+
+Quiero poder consultar los proveedores que hayan organizado eventos durante el último año junto con el número de eventos que hayan organizado, ordenados de mayor a menor. 
+
+**Pruebas de aceptación**
+- El sistema muestra cada proveedor junto con el número de eventos que hayan organizado el último año, ordenados de mayor número de eventos a menor.
+- Los proveedores que no hayan organizado ningún evento el último año no aparecerán en el listado.
 
 #### 4.1.1. Requisitos de información
 
