@@ -94,7 +94,7 @@ CREATE TRIGGER mayorDe16 BEFORE INSERT ON clientes
 FOR EACH ROW
 BEGIN
 DECLARE edadCliente INT;
-SELECT (YEAR(CURDATE())-YEAR(NEW.fechaNacimiento)) INTO edadCliente
+SELECT (TIMESTAMPDIFF(YEAR, NEW.fechaNacimiento, CURDATE())) INTO edadCliente
 FROM cllientes;
 
 IF edadCliente < 16 THEN
