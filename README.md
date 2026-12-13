@@ -424,7 +424,7 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
  ○ nifEmpresa (AK2)
 
 ● Clientes
- ○ id (PK)
+ - id (PK)
  ○ usuarioId (AK1, FK/Usuarios)
  ○ dni (AK2)
  ○ fechaNacimiento
