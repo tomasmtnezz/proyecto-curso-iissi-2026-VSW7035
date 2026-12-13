@@ -412,57 +412,57 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 ## 7. Modelo relacional en 3FN
 
 ● Usuarios
- ○ id (PK)
- ○ email (AK1)
- ○ contraseña
- ○ nombre
- ○ telefono
+ - id (PK)
+ - email (AK1)
+ - contraseña
+ - nombre
+ - telefono
 
 ● Proveedores
- ○ id (PK)
- ○ usuarioId (AK1, FK/Usuarios)
- ○ nifEmpresa (AK2)
+ - id (PK)
+ - usuarioId (AK1, FK/Usuarios)
+ - nifEmpresa (AK2)
 
 ● Clientes
  - id (PK)
- ○ usuarioId (AK1, FK/Usuarios)
- ○ dni (AK2)
- ○ fechaNacimiento
+ - usuarioId (AK1, FK/Usuarios)
+ - dni (AK2)
+ - fechaNacimiento
 
 ● TipoEvento
- ○ id (PK)
- ○ nombre (AK1)
+ - id (PK)
+ - nombre (AK1)
 
 ● Eventos
- ○ id (PK)
- ○ proveedorId (FK/Proveedores)
- ○ tipoEventoId (FK/TipoEvento)
- ○ nombre (AK1)
- ○ fecha (AK1)
+ - id (PK)
+ - proveedorId (FK/Proveedores)
+ - tipoEventoId (FK/TipoEvento)
+ - nombre (AK1)
+ - fecha (AK1)
 
 ● Recintos
- ○ id (PK)
- ○ ubicacion (AK1)
- ○ nombre (AK1)
+ - id (PK)
+ - ubicacion (AK1)
+ - nombre (AK1)
 
 ● Zonas
- ○ id (PK)
- ○ recintoId (AK1, FK/Recintos)
- ○ nombre (AK1)
- ○ aforo
+ - id (PK)
+ - recintoId (AK1, FK/Recintos)
+ - nombre (AK1)
+ - aforo
 
 ● Localidades
- ○ id (PK)
- ○ eventoId (AK1, FK/Eventos)
- ○ zonaId (AK1, FK/Zonas)
- ○ precio
+ - id (PK)
+ - eventoId (AK1, FK/Eventos)
+ - zonaId (AK1, FK/Zonas)
+ - precio
 
 ● Entradas
- ○ entradaId (PK)
- ○ localidadId (FK/Localidades)
- ○ clienteId (FK/Clientes)
- ○ precio
- ○ fechaCompra
+ - entradaId (PK)
+ - localidadId (FK/Localidades)
+ - clienteId (FK/Clientes)
+ - precio
+ - fechaCompra
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
