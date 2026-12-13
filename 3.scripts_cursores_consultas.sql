@@ -39,18 +39,6 @@ FROM proveedores
 		ORDER BY eventosOrganizados DESC;
 
 
-SELECT eventos.nombre,
-       IFNULL(ROUND((COUNT(entradas.id) / aforos.aforoTotal) * 100, 2), 0) AS porcentajeOcupacion
-FROM eventos
-    LEFT JOIN (
-        SELECT localidades.eventoId, SUM(zonas.aforo) AS aforoTotal
-        FROM localidades
-            JOIN zonas ON localidades.zonaId = zonas.id
-        GROUP BY localidades.eventoId
-    ) AS aforos ON aforos.eventoId = eventos.id
-    LEFT JOIN localidades ON localidades.eventoId = eventos.id
-    LEFT JOIN entradas ON entradas.localidadId = localidades.id
-GROUP BY eventos.id
-ORDER BY porcentajeOcupacion DESC;
+
 
 		
