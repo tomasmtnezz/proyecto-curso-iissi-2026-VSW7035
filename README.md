@@ -272,7 +272,7 @@ Quiero poder consultar el tipo de evento correspondiente al evento con mayor nú
 - En caso de empate entre dos o más eventos, el sistema muestra todos los eventos empatados con sus respectivos tipos.
 
 
-#### R.F.06.04. Consulta de proveedores que más eventos han organizado el último año
+#### R.F.06.04. Consulta de proveedores con sus eventos organizados el último año
 
 Quiero poder consultar los proveedores que hayan organizado eventos durante el último año junto con el número de eventos que hayan organizado, ordenados de mayor a menor. 
 
