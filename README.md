@@ -280,6 +280,13 @@ Quiero poder consultar los proveedores que hayan organizado eventos durante el �
 - El sistema muestra cada proveedor junto con el número de eventos que hayan organizado el último año, ordenados de mayor número de eventos a menor.
 - Los proveedores que no hayan organizado ningún evento el último año no aparecerán en el listado.
 
+#### R.F.06.06. Consulta de eventos futuros disponibles
+Quiero poder consultar el listado de todos los eventos cuya fecha de celebración sea posterior al día de hoy, mostrando el nombre del evento, su fecha y el nombre de su tipo de evento, ordenados desde el más próximo al más lejano.
+
+**Pruebas de aceptación**
+
+- El sistema muestra únicamente los eventos cuya fecha sea mayor a la fecha actual.
+- Los resultados aparecen ordenados cronológicamente (fecha ascendente)
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
