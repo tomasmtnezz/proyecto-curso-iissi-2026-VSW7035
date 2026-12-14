@@ -39,6 +39,13 @@ FROM proveedores
 		ORDER BY eventosOrganizados DESC;
 
 
+SELECT eventos.nombre,
+       eventos.fecha
+       eventos.tipoEventoId AS TipoEvento
+FROM eventos
+     JOIN tiposevento ON eventos.tipoEventoId = tiposevento.id
+WHERE eventos.fecha > CURDATE()
+ORDER BY eventos.fecha ASC;
 
 
 		
