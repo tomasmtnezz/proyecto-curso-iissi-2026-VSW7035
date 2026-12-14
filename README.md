@@ -245,8 +245,7 @@ Quiero poder eliminar zonas registradas en el sistema.
 
 
 
-#### R.F.06.01. Consulta de edad media de compra por tipo de evento
-
+#### RF.06.01. Consulta de edad media de compra por tipo de evento
 Quiero poder consultar los tipos de eventos registrados junto con la edad media de los clientes en la fecha de compra, ordenados de menor a mayor respecto a ese último campo. 
 
 **Pruebas de aceptación**
@@ -254,8 +253,7 @@ Quiero poder consultar los tipos de eventos registrados junto con la edad media 
 - Si un tipo de evento no tiene entradas vendidas en el registro, el sistema lo muestra indicando que la media es 0.
 
 
-#### R.F.06.02. Listado de recintos por aforo total
-
+#### RF.06.02. Listado de recintos por aforo total
 Quiero poder consultar todos los recintos registrados junto con su aforo total, ordenados de mayor a menor aforo. 
 
 **Pruebas de aceptación**
@@ -263,7 +261,7 @@ Quiero poder consultar todos los recintos registrados junto con su aforo total, 
 -  Si un recinto aún no tiene zonas asociadas aparece en el listado con un aforo total de 0.
 
 
-#### R.F.06.03. Consulta del tipo del evento con más entradas vendidas
+#### RF.06.03. Consulta del tipo del evento con más entradas vendidas
 
 Quiero poder consultar el tipo de evento correspondiente al evento con mayor número de entradas vendidas.  
 
@@ -272,7 +270,7 @@ Quiero poder consultar el tipo de evento correspondiente al evento con mayor nú
 - En caso de empate entre dos o más eventos, el sistema muestra todos los eventos empatados con sus respectivos tipos.
 
 
-#### R.F.06.04. Consulta de clientes frecuentes en un tipo de evento
+#### RF.06.04. Consulta de clientes frecuentes en un tipo de evento
 Quiero poder consultar los clientes que hayan comprado entradas para 3 o más eventos del mismo tipo de evento, indicando el nombre del cliente, el tipo de evento y el numero de eventos diferentes para los que ha comprado entradas de ese tipo de evento, ordenados de mayor a menor numero de eventos.
 
 **Pruebas de aceptación**
@@ -280,7 +278,7 @@ Quiero poder consultar los clientes que hayan comprado entradas para 3 o más ev
 - Si un cliente compró varias entradas para el mismo evento, solo contará una de ellas.
 - Si un cliente no  ha comprado 3 o más entradas para algún tipo de evento, el sistema no lo mostrará.
 
-#### R.F.06.05. Consulta de eventos futuros
+#### RF.06.05. Consulta de eventos futuros
 Quiero poder consultar el listado de todos los eventos cuya fecha de celebración sea posterior al día de hoy, mostrando el nombre del evento, su fecha y el nombre de su tipo de evento, ordenados desde el más próximo al más lejano.
 
 **Pruebas de aceptación**
@@ -288,7 +286,7 @@ Quiero poder consultar el listado de todos los eventos cuya fecha de celebració
 - El sistema muestra únicamente los eventos cuya fecha sea mayor a la fecha actual.
 - Los resultados aparecen ordenados cronológicamente (fecha ascendente)
 
-#### R.F.06.06. Consulta de recaudación total por evento
+#### RF.06.06. Consulta de recaudación total por evento
 Quiero poder consultar el dinero total recaudado por cada evento registrado en el sistema, mostrando el nombre del evento y la suma del precio de sus entradas vendidas (mostrando 0 si aún no tiene ventas).
 
 **Pruebas de aceptación**
@@ -297,7 +295,7 @@ Quiero poder consultar el dinero total recaudado por cada evento registrado en e
 - Si un evento no tiene entradas vendidas, aparece igualmente en el listado con un total de 0.
 - Los eventos se ordenan de mayor a menor recaudación.
 
-#### R.F.06.07. Consulta de historial de compras por cliente
+#### RF.06.07. Consulta de historial de compras por cliente
 Quiero poder consultar cuántas entradas ha comprado en total cada cliente registrado y cuánto dinero ha gastado en total en la plataforma, mostrando su nombre completo y su DNI.
 
 **Pruebas de aceptación**
@@ -306,7 +304,7 @@ Quiero poder consultar cuántas entradas ha comprado en total cada cliente regis
 - Si un cliente registrado aún no ha comprado ninguna entrada, aparece con 0 entradas y 0 euros gastados.
 - El listado aparece ordenado de mayor a menor gasto total.
 
-#### R.F.06.08. Consulta de eventos organizados por cada proveedor
+#### RF.06.08. Consulta de eventos organizados por cada proveedor
 Quiero poder consultar el listado completo de proveedores registrados (mostrando su nombre de empresa y su NIF) junto con el número total de eventos que ha organizado cada uno a lo largo de todo su historial.
 
 **Pruebas de aceptación**
@@ -315,13 +313,22 @@ Quiero poder consultar el listado completo de proveedores registrados (mostrando
 - Si un proveedor aún no ha organizado ningún evento, aparece igualmente en el listado con 0 eventos.
 - El listado aparece ordenado de mayor a menor número de eventos organizados.
 
-#### R.F.06.09. Consulta de eventos vacios
+#### RF.06.09. Consulta de eventos vacios
 Quiero poder consultar los eventos futuros que no tienen ninguna entrada vendida, mostrando su nombre y fecha.
 
 **Pruebas de aceptación**
 - El sistema muestra solamente los eventos cuya fecha sea posterior a la actual y que cuenten con 0 entradas vendidas.
 - Si un evento tiene al menos una entrada vendida o su fecha ya ha pasado, no se mostrará.
 
+#### RF.06.10. Consulta de recintos con entradas más caras que la media
+Quiero poder consultar que recintos tienen un precio medio de entradas vendidas mayor que el precio medio de todas las entradas vendidas en la plataforma, mostrando el nombre del recinto y el precio medio de sus entradas vendidas.
+
+**Pruebas de aceptación**
+- El sistema muestra únicamente los recintos cuyo precio medio de entradas vendidas sea mayor que el precio medio de todas las entradas vendidas en la plataforma.
+- Los recintos cuyo precio medio sea igual o inferior a la media general no aparecerán en el sistema, así como los recintos sin ninguna entrada asociada a este.
+
+
+  
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
