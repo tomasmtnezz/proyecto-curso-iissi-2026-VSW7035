@@ -31,12 +31,16 @@ FROM eventos
 		);
 
 
-SELECT proveedores.nif, COUNT(eventos.id) AS eventosOrganizados
-FROM proveedores
-	JOIN eventos ON proveedores.id = eventos.proveedorId
-		WHERE eventos.fecha BETWEEN DATE_SUB(CURDATE(), INTERVAL 1 YEAR) AND CURDATE()
-	GROUP BY proveedores.id
-		ORDER BY eventosOrganizados DESC;
+SELECT usuarios.nombre, tiposevento.nombre, COUNT(DISTINCT localidades.eventoId) AS numEventos
+FROM usuarios
+	JOIN clientes ON clientes.usuarioId = usuarios.id
+		JOIN entradas ON entradas.clienteId = clientes.id
+			JOIN localidades ON entradas.localidadId = localidades.id
+				JOIN eventos ON eventos.id = localidades.eventoId
+					JOIN tiposevento ON eventos.tipoEventoId = tiposevento.id
+	GROUP BY clientes.id, tiposevento.id
+		HAVING numEventos >=3
+			ORDER BY numEventos DESC;
 
 
 SELECT eventos.nombre, 
