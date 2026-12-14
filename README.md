@@ -287,6 +287,15 @@ Quiero poder consultar el listado de todos los eventos cuya fecha de celebració
 
 - El sistema muestra únicamente los eventos cuya fecha sea mayor a la fecha actual.
 - Los resultados aparecen ordenados cronológicamente (fecha ascendente)
+
+### R.F.06.06. Consulta de recaudación total por evento
+Quiero poder consultar el dinero total recaudado por cada evento registrado en el sistema, mostrando el nombre del evento y la suma del precio de sus entradas vendidas (mostrando 0 si aún no tiene ventas).
+
+**Pruebas de aceptación**
+
+- El sistema muestra todos los eventos registrados junto con su recaudación acumulada.
+- Si un evento no tiene entradas vendidas, aparece igualmente en el listado con un total de 0.
+- Los eventos se ordenan de mayor a menor recaudación.
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
