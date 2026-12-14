@@ -54,3 +54,11 @@ FROM eventos
      LEFT JOIN entradas ON localidades.id = entradas.localidadId
 GROUP BY eventos.id 
 ORDER BY RecaudacionTotal DESC;
+
+
+SELECT usuarios.nombre, clientes.dni, COUNT(entradas.id) AS TotalEntradas, IFNULL(SUM(entradas.precio), 0) AS GastoTotal
+FROM clientes
+    JOIN usuarios ON clientes.usuarioId = usuarios.id
+    LEFT JOIN entradas ON entradas.clienteId = clientes.id
+GROUP BY clientes.id 
+ORDER BY GastoTotal DESC;
