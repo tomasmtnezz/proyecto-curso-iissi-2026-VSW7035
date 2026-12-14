@@ -306,6 +306,15 @@ Quiero poder consultar cuántas entradas ha comprado en total cada cliente regis
 - Si un cliente registrado aún no ha comprado ninguna entrada, aparece con 0 entradas y 0 euros gastados.
 - El listado aparece ordenado de mayor a menor gasto total.
 
+#### R.F.06.08. Consulta de eventos organizados por cada proveedor
+Quiero poder consultar el listado completo de proveedores registrados (mostrando su nombre de empresa y su NIF) junto con el número total de eventos que ha organizado cada uno a lo largo de todo su historial.
+
+**Pruebas de aceptación**
+
+- El sistema muestra el nombre y NIF de todos los proveedores registrados.
+- Si un proveedor aún no ha organizado ningún evento, aparece igualmente en el listado con 0 eventos.
+- El listado aparece ordenado de mayor a menor número de eventos organizados.
+
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
