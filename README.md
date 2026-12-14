@@ -280,7 +280,7 @@ Quiero poder consultar los clientes que hayan comprado entradas para 3 o más ev
 - Si un cliente compró varias entradas para el mismo evento, solo contará una de ellas.
 - Si un cliente no  ha comprado 3 o más entradas para algún tipo de evento, el sistema no lo mostrará.
 
-#### R.F.06.05. Consulta de eventos futuros disponibles
+#### R.F.06.05. Consulta de eventos futuros
 Quiero poder consultar el listado de todos los eventos cuya fecha de celebración sea posterior al día de hoy, mostrando el nombre del evento, su fecha y el nombre de su tipo de evento, ordenados desde el más próximo al más lejano.
 
 **Pruebas de aceptación**
@@ -314,6 +314,13 @@ Quiero poder consultar el listado completo de proveedores registrados (mostrando
 - El sistema muestra el nombre y NIF de todos los proveedores registrados.
 - Si un proveedor aún no ha organizado ningún evento, aparece igualmente en el listado con 0 eventos.
 - El listado aparece ordenado de mayor a menor número de eventos organizados.
+
+#### R.F.06.09. Consulta de eventos vacios
+Quiero poder consultar los eventos futuros que no tienen ninguna entrada vendida, mostrando su nombre y fecha.
+
+**Pruebas de aceptación**
+- El sistema muestra solamente los eventos cuya fecha sea posterior a la actual y que cuenten con 0 entradas vendidas.
+- Si un evento tiene al menos una entrada vendida o su fecha ya ha pasado, no se mostrará.
 
 #### 4.1.1. Requisitos de información
 
