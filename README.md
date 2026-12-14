@@ -288,7 +288,7 @@ Quiero poder consultar el listado de todos los eventos cuya fecha de celebració
 - El sistema muestra únicamente los eventos cuya fecha sea mayor a la fecha actual.
 - Los resultados aparecen ordenados cronológicamente (fecha ascendente)
 
-### R.F.06.06. Consulta de recaudación total por evento
+#### R.F.06.06. Consulta de recaudación total por evento
 Quiero poder consultar el dinero total recaudado por cada evento registrado en el sistema, mostrando el nombre del evento y la suma del precio de sus entradas vendidas (mostrando 0 si aún no tiene ventas).
 
 **Pruebas de aceptación**
@@ -297,7 +297,7 @@ Quiero poder consultar el dinero total recaudado por cada evento registrado en e
 - Si un evento no tiene entradas vendidas, aparece igualmente en el listado con un total de 0.
 - Los eventos se ordenan de mayor a menor recaudación.
 
-### R.F.06.08. Consulta de historial de compras por cliente
+#### R.F.06.07. Consulta de historial de compras por cliente
 Quiero poder consultar cuántas entradas ha comprado en total cada cliente registrado y cuánto dinero ha gastado en total en la plataforma, mostrando su nombre completo y su DNI.
 
 **Pruebas de aceptación**
