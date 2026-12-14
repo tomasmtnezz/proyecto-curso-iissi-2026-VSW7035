@@ -272,13 +272,13 @@ Quiero poder consultar el tipo de evento correspondiente al evento con mayor nú
 - En caso de empate entre dos o más eventos, el sistema muestra todos los eventos empatados con sus respectivos tipos.
 
 
-#### R.F.06.04. Consulta de proveedores con sus eventos organizados el último año
-
-Quiero poder consultar los proveedores que hayan organizado eventos durante el último año junto con el número de eventos que hayan organizado, ordenados de mayor a menor. 
+#### R.F.06.04. Consulta de clientes frecuentes en un tipo de evento
+Quiero poder consultar los clientes que hayan comprado entradas para 3 o más eventos del mismo tipo de evento, indicando el nombre del cliente, el tipo de evento y el numero de eventos diferentes para los que ha comprado entradas de ese tipo de evento, ordenados de mayor a menor numero de eventos.
 
 **Pruebas de aceptación**
-- El sistema muestra cada proveedor junto con el número de eventos que hayan organizado el último año, ordenados de mayor número de eventos a menor.
-- Los proveedores que no hayan organizado ningún evento el último año no aparecerán en el listado.
+- El sistema muestra cada cliente con el tipo de evento para el que haya comprado 3 entradas o más y el número de eventos distintos para los que ha comprado entradas, ordenados de más a menos.
+- Si un cliente compró varias entradas para el mismo evento, solo contará una de ellas.
+- Si un cliente no  ha comprado 3 o más entradas para algún tipo de evento, el sistema no lo mostrará.
 
 #### R.F.06.05. Consulta de eventos futuros disponibles
 Quiero poder consultar el listado de todos los eventos cuya fecha de celebración sea posterior al día de hoy, mostrando el nombre del evento, su fecha y el nombre de su tipo de evento, ordenados desde el más próximo al más lejano.
