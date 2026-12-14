@@ -296,6 +296,16 @@ Quiero poder consultar el dinero total recaudado por cada evento registrado en e
 - El sistema muestra todos los eventos registrados junto con su recaudación acumulada.
 - Si un evento no tiene entradas vendidas, aparece igualmente en el listado con un total de 0.
 - Los eventos se ordenan de mayor a menor recaudación.
+
+### R.F.06.08. Consulta de historial de compras por cliente
+Quiero poder consultar cuántas entradas ha comprado en total cada cliente registrado y cuánto dinero ha gastado en total en la plataforma, mostrando su nombre completo y su DNI.
+
+**Pruebas de aceptación**
+
+- El sistema muestra el nombre del cliente, su DNI, el número total de entradas adquiridas y el importe total gastado.
+- Si un cliente registrado aún no ha comprado ninguna entrada, aparece con 0 entradas y 0 euros gastados.
+- El listado aparece ordenado de mayor a menor gasto total.
+
 #### 4.1.1. Requisitos de información
 
 #### RI.01.01. Información sobre los usuarios
