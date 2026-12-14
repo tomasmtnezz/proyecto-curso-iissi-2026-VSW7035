@@ -94,8 +94,7 @@ CREATE TRIGGER mayorDe16 BEFORE INSERT ON clientes
 FOR EACH ROW
 BEGIN
 DECLARE edadCliente INT;
-SELECT (TIMESTAMPDIFF(YEAR, NEW.fechaNacimiento, CURDATE())) INTO edadCliente
-FROM clientes;
+SELECT (TIMESTAMPDIFF(YEAR, NEW.fechaNacimiento, CURDATE())) INTO edadCliente;
 
 IF edadCliente < 16 THEN
 SIGNAL SQLSTATE '45000'
