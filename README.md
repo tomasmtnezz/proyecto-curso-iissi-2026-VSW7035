@@ -4,7 +4,6 @@
 
 1. Domínguez González, Mateo
 1. Martínez Zamorano, Tomás
-1. Frías Sáez, Antonio
 1. Ortiz Camino, Raúl
 
 ## 1. Introducción al problema
@@ -461,7 +460,6 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 
 ### 5.2. Escenarios de prueba
 
-- con descripción textual y diagrama de objetos UML.
 
 ### EP-RN01-01 Compra de entradas de una misma zona
 
