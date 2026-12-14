@@ -47,4 +47,10 @@ FROM eventos
 WHERE eventos.fecha > CURDATE()
 ORDER BY eventos.fecha ASC;
 
-		
+
+SELECT eventos.nombre, IFNULL(SUM(entradas.precio), 0) AS RecaudacionTotal
+FROM eventos 
+     LEFT JOIN localidades ON  eventos.id = localidades.eventoId
+     LEFT JOIN entradas ON localidades.id = entradas.localidadId
+GROUP BY eventos.id 
+ORDER BY RecaudacionTotal DESC;
