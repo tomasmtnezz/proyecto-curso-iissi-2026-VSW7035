@@ -62,3 +62,11 @@ FROM clientes
     LEFT JOIN entradas ON entradas.clienteId = clientes.id
 GROUP BY clientes.id 
 ORDER BY GastoTotal DESC;
+
+
+SELECT usuarios.nombre, proveedores.nif, COUNT(eventos.id) AS TotalEventos
+FROM proveedores
+     JOIN usuarios ON proveedores.id = usuarios.id
+     LEFT JOIN eventos ON proveedores.id = eventos.proveedorId
+GROUP BY proveedores.id
+ORDER BY TotalEventos DESC;
