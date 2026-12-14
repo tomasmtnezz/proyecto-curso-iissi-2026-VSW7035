@@ -496,6 +496,16 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 - Acción: El proveedor intenta asignar a la entrada(e1) un precio=100.0. 
 - Resultado esperado: El sistema detecta que el proveedor intenta asignar un precio a la entrada mayor que el del triple de su localidad y bloque la acción, emitiendo un mensaje de error.
 
+### EP-RN05-01 Creación de usuario menor de edad
+
+- Objetivo: Comprobar que un usuario no pueda registrarse en el sistema si es menor de 16 años.
+
+- Precondiciones: No existe el usuario(u1) registrado en el sistema y la fecha actual es 14/12/2026.
+
+- Acción: El usuario intenta crear una cuenta introduciendo como fecha de nacimiento 15/12/2010 (15 años).
+
+- Resultado esperado: El sistema detecta que el u1 es menor de 16 años y bloquea la acción, emitiendo un mensaje de error y sin crear el usuario.
+
 <img width="819" height="1024" alt="image" src="https://github.com/user-attachments/assets/a5a93168-560b-4ff9-86aa-4938cb110b3d" />
 
 
