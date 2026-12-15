@@ -419,10 +419,9 @@ Como responsable de temas legales, no se puede crear un usuario si el cliente no
 - Si el usuario introduce una fecha de nacimiento que indique que es menor de 16 años, el sistema dará error y no creará el usuario.
 - Si el usuario introduce una fecha de nacimiento que indique que es mayor de 16 años, el sistema creará el usuario.
 
-### 4.2. Mapa de historias de usuario 
 
 
-### 4.3. Requisitos no funcionales 
+### 4.2. Requisitos no funcionales 
 
 #### R.N.F.01 Disponibilidad 24 horas del día
 Como director del proyecto quiero que la plataformas esté activa lo más cercano posible a 24/7 para facilitar las compras de los clientes.
@@ -581,29 +580,8 @@ Como responsable de atención al cliente, quiero que el sistema realice una copi
 En el modelo conceptual se identifica una jerarquía {completa y disjunta} formada por la superclase Usuario y las subclases Proveedor y Cliente. Para su transformación al modelo relacional, se ha optado por la creación de una relación para cada un de las tres clases de la jerarquía, evitando valores nulos innecesarios (que ocurrirían al utilizar una única relación para toda la jerarquía) y duplicados en los atributos comunes de las relaciones hijas. Además, hemos decidido mantener claves primarias propias id para Clientes y Proveedores, garantizando la correspondencia 1:1 de la herencia mediante la inclusión de usuarioId como clave ajena y clave alternativa en ambas relaciones. 
 
 
-### 8. Matriz de trazabilidad MC/SQL (opcional):
 
-- Restricciones sobre el MC / Elementos del modelo tecnológico (SQL) (Triggers, checks, etc.)
-- Incluir Reglas de negocio — Constraints/Triggers en las matrices de trazabilidad para el entregable 3
-
-|       | EntidadX   | AsociaciónX  | RestricciónX  | Entidad2 ...   | 
-|:-------|:-------|:-------|:-------|:-------|
-| TABLA-1 |        |        |        |        |
-| TABLA-2 |        |        |        |        |
-| TABLA-3 |        |        |        |        |
-| TABLA-4 |        |        |        |        |
-| TRIG-1 |        |        |        |        |
-| TRIG-2 | X      | X      |        | X      |
-| TRIG-3 |        | X      |        | X      |
-| TRIG-4 |        |        | X      |        |
-| CONST-1 |        |        |        |        |
-| CONST-2 | X      | X      |        | X      |
-| CONST-3 |        | X      |        | X      |
-| CONST-4 |        |        | X      |        |
-
-Se consideran todo tipo de constraints declarativas (aquellas definidas durante el CREATE TABLE).
-
-### 9. Scripts:
+### 8. Scripts:
 -- fin entregable 3 --
 
 ## Referencias
